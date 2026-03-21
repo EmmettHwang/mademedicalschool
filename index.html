@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문덕진 2027학년도 의대 입시 종합 관리</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR','Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.bg-particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.bg-particles span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.05);animation:float 20s infinite}
+.bg-particles span:nth-child(1){width:80px;height:80px;top:10%;left:20%;animation-delay:0s;animation-duration:25s}
+.bg-particles span:nth-child(2){width:120px;height:120px;top:60%;left:70%;animation-delay:3s;animation-duration:30s}
+.bg-particles span:nth-child(3){width:60px;height:60px;top:30%;left:80%;animation-delay:6s;animation-duration:20s}
+.bg-particles span:nth-child(4){width:150px;height:150px;top:70%;left:10%;animation-delay:2s;animation-duration:35s}
+.bg-particles span:nth-child(5){width:40px;height:40px;top:50%;left:50%;animation-delay:8s;animation-duration:22s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg);opacity:0.3}50%{transform:translateY(-80px) rotate(180deg);opacity:0.6}}
+.main{position:relative;z-index:1;text-align:center;max-width:800px;padding:20px}
+.logo{font-size:64px;margin-bottom:10px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+h1{font-size:36px;font-weight:800;margin-bottom:8px;background:linear-gradient(90deg,#fff,#a8edea,#fed6e3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:15px}
+.dday{font-size:20px;font-weight:700;color:#ffd54f;margin-bottom:40px;letter-spacing:1px}
+.dday span{font-size:42px;font-weight:900;color:#ff6b6b;text-shadow:0 0 20px rgba(255,107,107,0.5)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:30px}
+.card{position:relative;background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.15);border-radius:24px;padding:40px 30px;cursor:pointer;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);text-decoration:none;color:#fff;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.05));border-radius:24px;transition:opacity 0.3s}
+.card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,0.4);border-color:rgba(255,255,255,0.3)}
+.card:hover::before{opacity:0}
+.card-icon{font-size:56px;margin-bottom:15px;display:block}
+.card h2{font-size:22px;font-weight:700;margin-bottom:10px}
+.card p{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.6}
+.card-badge{position:absolute;top:15px;right:15px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600}
+.card:nth-child(1) .card-badge{background:linear-gradient(90deg,#ff6b6b,#ee5a24);color:#fff}
+.card:nth-child(2) .card-badge{background:linear-gradient(90deg,#26de81,#20bf6b);color:#fff}
+.footer{margin-top:50px;font-size:12px;color:rgba(255,255,255,0.35)}
+.student-info{display:flex;align-items:center;justify-content:center;gap:20px;margin:15px 0 5px;flex-wrap:wrap}
+.info-chip{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05)}
+.info-chip.red{border-color:rgba(255,107,107,0.5);color:#ff6b6b}
+.info-chip.green{border-color:rgba(38,222,129,0.5);color:#26de81}
+.info-chip.blue{border-color:rgba(69,170,242,0.5);color:#45aaf2}
+@media(max-width:600px){.cards{grid-template-columns:1fr}h1{font-size:26px}.card{padding:30px 20px}.dday span{font-size:32px}.logo{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="bg-particles">
+<span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="main">
+<div class="logo">🏥</div>
+<h1>문덕진 의대 입시 추진본부</h1>
+<p class="subtitle">2027학년도 의예과 합격을 향한 종합 관리 시스템</p>
+<div class="student-info">
+<span class="info-chip red">내신 1.3등급</span>
+<span class="info-chip green">서울대 1차 합격</span>
+<span class="info-chip blue">수시 메인 전략</span>
+</div>
+<div class="dday">
+수능까지 D-<span id="dday">0</span>
+</div>
+<div class="cards">
+<a class="card" href="문덕진_2027_의대입시_종합전략.html">
+<span class="card-badge">핵심 전략</span>
+<span class="card-icon">📋</span>
+<h2>입시 종합 전략서</h2>
+<p>수시/정시 비교 분석, 생기부 기반 전형 배분, 수능 트렌드, 과목별 학습계획, 시기별 타임라인</p>
+</a>
+<a class="card" href="문덕진_데일리체크_앱.html">
+<span class="card-badge">매일 관리</span>
+<span class="card-icon">✅</span>
+<h2>데일리 체크리스트</h2>
+<p>일일 과목별 학습 체크, 기기 사용 추적(폰·태블릿·PC), 학부모 검증, 주간 현황·통계</p>
+</a>
+</div>
+<p class="footer">© 2026 문덕진 의대 입시 프로젝트 | 목표: 성균관대 의예과</p>
+</div>
+<script>
+function updateDday(){
+const suneung=new Date(2026,10,19);
+const now=new Date();
+now.setHours(0,0,0,0);
+const diff=Math.ceil((suneung-now)/(1000*60*60*24));
+document.getElementById('dday').textContent=diff>0?diff:'D-DAY!';
+}
+updateDday();
+setInterval(updateDday,60000);
+</script>
+</body>
+</html>

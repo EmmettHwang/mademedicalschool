@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문덕진 2027학년도 의대 입시 종합 전략</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',Arial,sans-serif;background:#f5f7fa;color:#222;line-height:1.7}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+h1{text-align:center;font-size:28px;color:#1a237e;margin:30px 0 10px;border-bottom:3px solid #1a237e;padding-bottom:15px}
+h2{font-size:22px;color:#283593;margin:30px 0 15px;padding:10px 15px;background:#e8eaf6;border-left:5px solid #3f51b5;border-radius:0 8px 8px 0}
+h3{font-size:18px;color:#37474f;margin:20px 0 10px;padding-left:10px;border-left:3px solid #78909c}
+.subtitle{text-align:center;color:#666;margin-bottom:30px;font-size:14px}
+.card{background:#fff;border-radius:12px;padding:25px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.highlight{background:#fff3e0;border-left:4px solid #ff9800;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+.danger{background:#fce4ec;border-left:4px solid #e53935;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+.success{background:#e8f5e9;border-left:4px solid #43a047;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+.info{background:#e3f2fd;border-left:4px solid #1976d2;padding:15px 20px;margin:15px 0;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th{background:#3f51b5;color:#fff;padding:12px 10px;text-align:center;font-weight:600}
+td{padding:10px;border:1px solid #e0e0e0;text-align:center}
+tr:nth-child(even){background:#f5f5f5}
+tr:hover{background:#e8eaf6}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;margin:2px}
+.badge-red{background:#ef5350;color:#fff}
+.badge-blue{background:#42a5f5;color:#fff}
+.badge-green{background:#66bb6a;color:#fff}
+.badge-orange{background:#ffa726;color:#fff}
+.badge-purple{background:#ab47bc;color:#fff}
+.phase{display:grid;grid-template-columns:120px 1fr;gap:10px;margin:10px 0;padding:15px;background:#fafafa;border-radius:8px}
+.phase-label{font-weight:700;color:#1a237e;font-size:15px}
+.timeline{position:relative;padding-left:30px;margin:20px 0}
+.timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:3px;background:#3f51b5}
+.timeline-item{position:relative;margin:15px 0;padding:10px 15px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.timeline-item::before{content:'';position:absolute;left:-24px;top:15px;width:12px;height:12px;border-radius:50%;background:#3f51b5;border:2px solid #fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+@media(max-width:768px){.grid2,.grid3{grid-template-columns:1fr}}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;margin:1px;background:#e0e0e0}
+.section-nav{position:sticky;top:0;background:#fff;z-index:100;padding:10px 0;border-bottom:1px solid #e0e0e0;margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.section-nav a{text-decoration:none;padding:6px 14px;background:#e8eaf6;color:#3f51b5;border-radius:20px;font-size:13px;font-weight:500;transition:all 0.2s}
+.section-nav a:hover{background:#3f51b5;color:#fff}
+.weekly-schedule td{font-size:12px;padding:6px 4px;line-height:1.4}
+.reason-box{background:linear-gradient(135deg,#e8eaf6,#c5cae9);border-radius:12px;padding:20px;margin:15px 0}
+.reason-box h3{color:#1a237e;border:none;padding:0;margin:0 0 10px}
+.vs-table td{vertical-align:top;padding:15px;width:50%}
+.vs-table th{font-size:16px}
+.grade-1{background:#c8e6c9 !important;font-weight:700;color:#2e7d32}
+.grade-2{background:#fff9c4 !important;font-weight:600;color:#f57f17}
+.grade-3{background:#ffcdd2 !important;font-weight:600;color:#c62828}
+.home-btn{display:inline-block;margin:20px 0;padding:10px 25px;background:#3f51b5;color:#fff;text-decoration:none;border-radius:25px;font-weight:600;transition:all 0.2s}
+.home-btn:hover{background:#283593;transform:translateY(-2px)}
+.strength{color:#2e7d32;font-weight:700}
+.weakness{color:#c62828;font-weight:700}
+.seungi-chart{display:flex;gap:5px;align-items:end;height:60px;margin:10px 0}
+.seungi-bar{flex:1;background:#3f51b5;border-radius:4px 4px 0 0;min-width:20px;position:relative;transition:height 0.3s}
+.seungi-bar span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="index.html" class="home-btn">🏠 메인으로</a>
+
+<h1>문덕진 2027학년도 의대 입시 종합 전략서</h1>
+<p class="subtitle">작성일: 2026년 3월 21일 | 목표: 성균관대학교 의예과 합격 | D-243 (수능: 2026.11.19)</p>
+
+<div class="section-nav">
+<a href="#profile">프로필</a>
+<a href="#grades">성적분석</a>
+<a href="#seungbu">생기부분석</a>
+<a href="#why-susi">왜 수시인가</a>
+<a href="#trend">수능트렌드</a>
+<a href="#strategy">수시전략</a>
+<a href="#target">목표대학</a>
+<a href="#jeongsi">정시백업</a>
+<a href="#study">학습계획</a>
+<a href="#phase">시기별계획</a>
+<a href="#weekly">주간시간표</a>
+<a href="#health">건강/멘탈</a>
+</div>
+
+<!-- ====== 1. 학생 프로필 ====== -->
+<h2 id="profile">1. 학생 프로필 분석</h2>
+<div class="card">
+<div class="grid3">
+<div>
+<h3>기본 정보</h3>
+<p><strong>이름:</strong> 문덕진</p>
+<p><strong>생년월일:</strong> 2007.01.04</p>
+<p><strong>상태:</strong> 재수생 (2027학년도)</p>
+<p><strong>고교:</strong> 서해고등학교 (일반고)</p>
+<p><strong>내신:</strong> <span class="badge badge-red">종합 1.3등급</span></p>
+<p><strong>출결:</strong> <span class="badge badge-green">3년 개근</span></p>
+</div>
+<div>
+<h3>입시 이력 (강점)</h3>
+<p><strong>2026학년도:</strong> 서울대 동식물생명공학과 <span class="badge badge-green">1차 합격</span></p>
+<p><strong>결과:</strong> 2차 제시문 면접 탈락</p>
+<p><strong>의미:</strong> 서울대 서류 통과 → 학생부 경쟁력 최상위권 검증 완료</p>
+</div>
+<div>
+<h3>2027 목표</h3>
+<p><strong>1순위:</strong> 성균관대 의예과</p>
+<p><strong>핵심전략:</strong> <span class="badge badge-red">수시 메인</span></p>
+<p><strong>선택과목:</strong> 언매/미적분/확통/생명I·II/화학I·II/지구I</p>
+<p><strong>학습환경:</strong></p>
+<p>3~5월: 영암 독학(인강)</p>
+<p>6월~: 러셀(메가스터디 기숙학원)</p>
+</div>
+</div>
+</div>
+
+<!-- ====== 2. 실제 성적 분석 ====== -->
+<h2 id="grades">2. 교과 성적 상세 분석 (생기부 기반)</h2>
+
+<div class="card">
+<h3>1학년 성적 — 거의 전과목 1등급 (최강)</h3>
+<table>
+<tr><th>학기</th><th>과목</th><th>원점수/평균(표준편차)</th><th>등급</th><th>성취도</th></tr>
+<tr><td rowspan="7">1학기</td><td>국어</td><td>95/68.1(16.2)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>수학</td><td>96/55.3(18.9)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>영어</td><td>99/64.2(18.3)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>한국사</td><td>94/69.3(14.3)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>통합사회</td><td>98/72.3(13.5)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>통합과학</td><td>97/66.4(18.5)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>기술·가정</td><td>93/63.4(18.3)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td rowspan="7">2학기</td><td>국어</td><td>-</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>수학</td><td>95/54.1(18.7)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>영어</td><td>97/66.1(19.0)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>한국사</td><td>98/69.4(14.2)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>통합사회</td><td>96/73.3(16.6)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>통합과학</td><td>96/65.3(19.0)</td><td class="grade-1">1</td><td>A</td></tr>
+<tr><td>기술·가정</td><td>95/63.7(17.5)</td><td class="grade-1">1</td><td>A</td></tr>
+</table>
+<div class="success"><strong>1학년 총평:</strong> 전 과목 1등급. 내신 1.0에 근접하는 완벽한 성적. 교과전형에서 최강의 무기.</div>
+</div>
+
+<div class="card">
+<h3>2학년 성적 — 주요과목 1~2등급, 일부 3등급 변동</h3>
+<table>
+<tr><th>학기</th><th>과목</th><th>원점수/평균(표준편차)</th><th>등급</th><th>비고</th></tr>
+<tr><td rowspan="7">1학기</td><td>문학</td><td>89/72.7(14.9)</td><td class="grade-3">3</td><td class="weakness">⚠ 약점</td></tr>
+<tr><td>수학Ⅰ</td><td>95/62.4(19.4)</td><td class="grade-1">1</td><td class="strength">✓ 강점</td></tr>
+<tr><td>영어Ⅰ</td><td>98/62.9(22.0)</td><td class="grade-1">1</td><td class="strength">✓ 강점</td></tr>
+<tr><td>윤리와 사상</td><td>90/65.5(16.5)</td><td class="grade-2">2</td><td></td></tr>
+<tr><td>화학Ⅰ</td><td>92/65.6(18.2)</td><td class="grade-2">2</td><td></td></tr>
+<tr><td>생명과학Ⅰ</td><td>93/76.5(14.3)</td><td class="grade-3">3</td><td class="weakness">⚠ 표편 좁음</td></tr>
+<tr><td>일본어Ⅰ/한문Ⅰ</td><td>87~94</td><td class="grade-3">3</td><td>비교과 영향 적음</td></tr>
+<tr><td rowspan="7">2학기</td><td>독서</td><td>91/67.7(13.7)</td><td class="grade-1">1</td><td class="strength">✓ 1학기 국어 만회</td></tr>
+<tr><td>수학Ⅱ</td><td>97/61.3(23.1)</td><td class="grade-1">1</td><td class="strength">✓ 강점</td></tr>
+<tr><td>영어Ⅱ</td><td>96/61.6(22.4)</td><td class="grade-1">1</td><td class="strength">✓ 강점</td></tr>
+<tr><td>윤리와 사상</td><td>92/62.0(19.3)</td><td class="grade-2">2</td><td></td></tr>
+<tr><td>화학Ⅰ</td><td>89/60.9(16.5)</td><td class="grade-2">2</td><td></td></tr>
+<tr><td>생명과학Ⅰ</td><td>97/76.2(12.2)</td><td class="grade-1">1</td><td class="strength">✓ 반등 성공</td></tr>
+<tr><td>일본어Ⅰ/한문Ⅰ</td><td>97~100</td><td class="grade-1">1</td><td class="strength">✓ 반등</td></tr>
+</table>
+<div class="highlight"><strong>2학년 총평:</strong> 2-1 문학 3등급, 생명과학Ⅰ 3등급이 아쉬우나, 2-2에서 독서 1등급·생명I 1등급으로 <strong>완벽한 반등</strong>. 수학·영어는 4학기 연속 1등급으로 핵심 경쟁력. 전체 평균 약 1.5~1.6등급.</div>
+</div>
+
+<div class="card">
+<h3>3학년 1학기 성적 — 주요과목 1~2등급</h3>
+<table>
+<tr><th>과목</th><th>원점수/평균(표준편차)</th><th>등급</th><th>비고</th></tr>
+<tr><td>언어와 매체</td><td>94/63.9(21.8)</td><td class="grade-2">2</td><td></td></tr>
+<tr><td>미적분</td><td>99/73.0(21.8)</td><td class="grade-1">1</td><td class="strength">✓ 최강</td></tr>
+<tr><td>확률과 통계</td><td>97/65.9(21.9)</td><td class="grade-1">1</td><td class="strength">✓ 강점</td></tr>
+</table>
+<h3 style="margin-top:15px">3학년 진로선택 과목 (성취도 평가)</h3>
+<table>
+<tr><th>과목</th><th>원점수/평균</th><th>성취도</th><th>A 비율</th></tr>
+<tr><td>수학과제 탐구</td><td>92/86.4</td><td><span class="badge badge-green">A</span></td><td>87.5%</td></tr>
+<tr><td>인공지능 수학</td><td>88/77.7</td><td><span class="badge badge-green">A</span></td><td>58.2%</td></tr>
+<tr><td>화학Ⅱ</td><td>88/69.8</td><td><span class="badge badge-green">A</span></td><td>39.0%</td></tr>
+<tr><td>생명과학Ⅱ</td><td>98/81.1</td><td><span class="badge badge-green">A</span></td><td>55.7%</td></tr>
+<tr><td>생활과 과학</td><td>100/92.1</td><td><span class="badge badge-green">A</span></td><td>89.0%</td></tr>
+</table>
+<div class="success"><strong>3학년 총평:</strong> 미적분 99점(1등급), 확통 1등급으로 수학 최강 유지. 진로선택 전과목 A. 특히 <strong>화학Ⅱ A(A비율 39%)</strong>는 상위권임을 증명. 생명과학Ⅱ 98점도 매우 우수.</div>
+</div>
+
+<div class="card">
+<h3>📊 종합 내신 등급 분석 요약</h3>
+<div class="grid2">
+<div>
+<h3>학년별 평균 등급</h3>
+<table>
+<tr><th>학년</th><th>국영수 평균</th><th>전과목 평균</th></tr>
+<tr><td>1학년</td><td class="grade-1">1.0</td><td class="grade-1">1.0</td></tr>
+<tr><td>2학년</td><td>1.33</td><td>1.71</td></tr>
+<tr><td>3학년</td><td>1.33</td><td>1.33</td></tr>
+<tr><td><strong>종합</strong></td><td class="grade-1"><strong>1.22</strong></td><td><strong>1.3~1.4</strong></td></tr>
+</table>
+</div>
+<div>
+<h3>강점/약점 정리</h3>
+<div class="success"><strong>절대 강점:</strong><br>
+• 수학: 6학기 연속 1등급 (96→95→95→97→99→97)<br>
+• 영어: 6학기 연속 1등급<br>
+• 1학년 전과목 올 1등급</div>
+<div class="danger"><strong>상대적 약점:</strong><br>
+• 2-1 문학 3등급 (89점이나 표준편차 작아 등급 밀림)<br>
+• 2-1 생명과학Ⅰ 3등급 → 2-2에서 1등급 반등으로 해소<br>
+• 화학Ⅰ 2학기 연속 2등급 (탐구 중 유일한 비1등급)</div>
+</div>
+</div>
+</div>
+
+<!-- ====== 3. 생기부 비교과 분석 ====== -->
+<h2 id="seungbu">3. 생기부(학생부) 비교과 분석</h2>
+
+<div class="card">
+<h3>🔬 진로 일관성: 생명공학 → 의학</h3>
+<div class="info">
+<strong>핵심 서사:</strong> 1학년부터 일관되게 <strong>"생명공학 → 질병 치료 → 의학"</strong> 진로 탐구. 유전자 편집, DNA 추출, 효소 반응, 약물 전달 등 심화 탐구 풍부. 서울대 1차 통과가 이를 증명함.
+</div>
+<table>
+<tr><th>영역</th><th>1학년</th><th>2학년</th><th>3학년</th><th>강도</th></tr>
+<tr><td>자율활동</td><td>유전자편집 기술 탐구, 유전자조작 식물 분석, 학급 부회장</td><td>또래 튜터링(수학 16회), 학급 부회장</td><td>미공개</td><td><span class="badge badge-green">상</span></td></tr>
+<tr><td>동아리(시엔티아)</td><td>DNA추출, 알지네이트비드 약물전달, 혈액응고, 효소기질특이성 실험</td><td>은거울반응→당뇨진단 적용, 효모 발효 실험</td><td>미공개</td><td><span class="badge badge-green">상</span></td></tr>
+<tr><td>진로활동</td><td>생명계열 탐색, 진로독서(눈먼시계공, 이기적유전자), 암 치료 탐구</td><td>분자조각가들 독서, AI시대 생명공학, 사제동행 독서</td><td>미공개</td><td><span class="badge badge-green">상</span></td></tr>
+<tr><td>봉사활동</td><td>학교봉사 11시간</td><td>학교봉사 계속</td><td>-</td><td><span class="badge badge-orange">중</span></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>📝 세부능력 및 특기사항(세특) 핵심 키워드</h3>
+<div class="grid2">
+<div>
+<h3 class="strength">세특 강점</h3>
+<p>• 수학: 생명공학+수학 융합 (세포성장 이차함수, 피보나치, 비표준 염기쌍 유전자 회로 설계, 효소 반응속도 미분)</p>
+<p>• 영어: 유전자편집 영어발표, 진로영어 인터뷰, 세포역노화 발표</p>
+<p>• 생명과학: 유전병 치료제 발표, DNA전기영동→법의학 활용, 유전자 클로닝 실험 고안</p>
+<p>• 화학: 가이드RNA 합성, 바이오컨쥬게이트, 미생물 연료전지</p>
+<p>• 독서: 확장된 표현형→유전자 가위 농업 적용 구상</p>
+<p>• 문학: 금방울전→현대 생명공학 비평, 프랑켄슈타인→생명윤리</p>
+<p>• 과학과제연구: 생콩즙 요소분해 실험 (실패→원인분석→재설계)</p>
+</div>
+<div>
+<h3 class="weakness">보완 필요 사항 (이희명 원장 컨설팅)</h3>
+<p>• 학생부에 "궁금증→해결" 패턴이 부족함</p>
+<p>• 실험 설계 능력을 더 부각시킬 필요</p>
+<p>• 글쓰기 능력 발전과정 서사 부족</p>
+<p>• 의학으로의 전환 서사가 명확하지 않음 (생명공학→의학)</p>
+<p style="margin-top:10px"><strong>→ 하지만 재수생은 학생부 수정 불가. 기존 학생부 그대로 활용해야 하므로, 노면접/서류100% 전형에서는 평가자가 읽는 그대로 승부.</strong></p>
+</div>
+</div>
+</div>
+
+<!-- ====== 4. 왜 수시인가 ====== -->
+<h2 id="why-susi">4. 왜 수시가 메인 전략인가 — 근거 기반 분석</h2>
+
+<div class="reason-box">
+<h3>🎯 결론: 내신 1.3등급 + 서울대 1차 합격 학생부 + 3년 개근 = 수시가 절대적으로 유리</h3>
+</div>
+
+<div class="card">
+<h3>수시 vs 정시 9가지 비교 분석</h3>
+<table class="vs-table">
+<tr><th style="background:#43a047;width:50%">✅ 수시 (메인) — 선택 이유</th><th style="background:#e53935;width:50%">❌ 정시 (백업) — 보조인 이유</th></tr>
+<tr>
+<td style="text-align:left">
+<strong>① 내신 1.3등급의 절대적 우위</strong><br>
+의대 학생부교과 전형 합격자 평균 내신이 1.2~1.5등급 수준. 문덕진의 1.3등급은 이 구간 정중앙으로, 교과전형 합격선에 매우 근접. 특히 <strong>1학년 전과목 1등급</strong>은 교과전형에서 극강의 무기.<br><br>
+
+<strong>② 서울대 1차 합격 = 학생부 최상위 검증</strong><br>
+서울대 학생부종합 1차 통과 = 학업역량·진로역량·공동체역량 모두 서울대 기준 통과. 이 학생부로 성균관대·한양대·충북대 등 타 대학 학종에도 충분히 경쟁력 확보.<br><br>
+
+<strong>③ 노면접 전형 다수 존재</strong><br>
+한양대(서류100%), 성균관대 탐구형/융합형(서류100%), 충북대(서류100%) 등. 면접 탈락 경험 있으므로 노면접 전형을 최대한 활용하면 약점 회피 가능.<br><br>
+
+<strong>④ 수시 6장 모두 의대 지원 가능</strong><br>
+교과 + 학종 + 논술을 조합하면 6장 전부 의대에 지원 가능. 확률을 극대화할 수 있는 구조.<br><br>
+
+<strong>⑤ 재수생 지원 가능 교과전형 12개 대학</strong><br>
+가천대, 가톨릭대, 건국대, 경상국립대, 경희대, 고려대, 동아대, 서울대, 성균관대, 연세대, 인하대, 중앙대. 내신 1.3이면 합격 가능성 높음.<br><br>
+
+<strong>⑥ 생명공학→의학 일관된 진로 서사</strong><br>
+3년간 유전자 편집·질병 치료를 주제로 세특·동아리·진로활동이 일관. 의대 학종 평가에서 높은 점수 기대.<br><br>
+
+<strong>⑦ 수학 6학기 연속 1등급</strong><br>
+교과전형에서 수학 비중이 높은 대학에서 특히 유리. 수능 수학 최저 충족에도 유리.<br><br>
+
+<strong>⑧ 개근 3년 + 학급 부회장 2회</strong><br>
+출결·공동체역량 만점. 학종 평가 시 기본 인성 평가에서 가점.<br><br>
+
+<strong>⑨ 수시 지원 시 정시도 자동 준비</strong><br>
+수시 수능최저 충족을 위해 수능 공부를 병행하므로, 수시 탈락 시 정시 전환이 자연스러움.
+</td>
+<td style="text-align:left">
+<strong>정시가 보조인 이유:</strong><br><br>
+
+<strong>❶ 2027은 현행 수능 마지막 해</strong><br>
+2028학년도부터 선택과목 폐지(완전통합형) → 2027이 미적분·기하 선택 가능한 마지막 해 → N수생 대거 유입 → 정시 경쟁은 역대급 예상.<br><br>
+
+<strong>❷ 의대 정시 합격선 매년 상승</strong><br>
+수학 만점이 사실상 필수. 국수탐 총점에서 소수점 싸움이며, 1~2점 차이로 당락이 갈림.<br><br>
+
+<strong>❸ 수능은 당일 컨디션 변수</strong><br>
+내신은 3년간의 축적된 결과이지만, 수능은 단 하루. 컨디션·실수 한 번에 1년이 좌우됨.<br><br>
+
+<strong>❹ 성균관대 정시 의예과 50명(가군)</strong><br>
+수능 반영: 국20+수40+탐30+영10 또는 국30+수40+탐20+영10. 과탐 가산점 최대 5%. 만점자 경쟁에서는 극소수 차이로 당락.<br><br>
+
+<strong>❺ 수시 6장 활용 후 정시가 더 효율적</strong><br>
+수시에서 6번의 기회를 먼저 쓰고, 그래도 안 되면 정시로 가는 것이 확률적으로 최선.<br><br>
+
+<hr style="margin:15px 0;border:1px dashed #ccc">
+<strong>→ 정시는 "최후의 안전망". 수능 공부는 수시 최저 충족 + 정시 대비 겸용으로 진행.</strong>
+</td>
+</tr>
+</table>
+</div>
+
+<div class="card">
+<h3>내신 1.3등급의 수시 경쟁력 상세</h3>
+<table>
+<tr><th>전형 유형</th><th>경쟁력</th><th>이유</th></tr>
+<tr><td>학생부교과(학교장추천)</td><td><span class="badge badge-green">최상</span></td><td>교과 성적이 핵심. 1.3이면 대부분 의대 교과 합격선 이내. 특히 1학년 올1등급 보유.</td></tr>
+<tr><td>학생부종합(서류형/노면접)</td><td><span class="badge badge-green">최상</span></td><td>서울대 1차 통과 학생부. 생명공학→의학 일관 서사. 세특 깊이 우수.</td></tr>
+<tr><td>학생부종합(면접형)</td><td><span class="badge badge-orange">중상</span></td><td>면접 30% 비중. 제시문 면접 탈락 경험 있으므로 가급적 회피 또는 면접 집중 준비 필요.</td></tr>
+<tr><td>논술 전형</td><td><span class="badge badge-blue">활용가능</span></td><td>교과 반영 대학이면 내신 1.3이 가산. 논술 실력 별도 준비 필요.</td></tr>
+</table>
+</div>
+
+<!-- ====== 5. 수능 트렌드 ====== -->
+<h2 id="trend">5. 최근 5년 수능 트렌드 (참고)</h2>
+<div class="card">
+<table>
+<tr><th>학년도</th><th>주요 변화</th><th>의대 입시 영향</th></tr>
+<tr><td>2022</td><td>통합수능 도입</td><td>이과생 유리, 교차지원 활성화</td></tr>
+<tr><td>2023</td><td>통합수능 2년차</td><td>의대 합격선 상승 시작</td></tr>
+<tr><td>2024</td><td>킬러문항 배제</td><td>최상위권 변별력 약화, 실수 치명적</td></tr>
+<tr><td>2025~26</td><td>킬러배제 유지, EBS 50%</td><td>합격선 소수점 경쟁, 안정적 기조</td></tr>
+<tr><td><strong>2027</strong></td><td><strong>현행 체제 마지막</strong></td><td><strong>N수생 폭증 예상, 정시 경쟁 극심</strong></td></tr>
+</table>
+<div class="danger">
+<strong>🚨 2027학년도 핵심:</strong> 2028학년도부터 선택과목 폐지(완전통합) → 2027이 미적분/기하 선택 가능한 마지막 해 → 재수생 대량 유입. 정시 경쟁은 역대급이 될 것. <strong>이것이 수시 메인 전략의 핵심 근거 중 하나.</strong>
+</div>
+</div>
+
+<!-- ====== 6. 수시 전략 ====== -->
+<h2 id="strategy">6. 수시 6장 배분 전략 (핵심)</h2>
+
+<div class="card">
+<div class="success">
+<strong>수시 배분 원칙:</strong><br>
+① <strong>노면접 전형 우선</strong> — 제시문 면접 탈락 경험 감안, 서류 100% 전형 최대 활용<br>
+② <strong>교과 전형 적극 활용</strong> — 내신 1.3등급의 가장 직접적인 무기<br>
+③ <strong>수능 최저 충족 가능한 전형</strong> — 수능 공부 병행하므로 최저 있는 전형도 가능<br>
+④ <strong>상향-적정-안전 균형</strong> — 의대 6장 중 상향 2, 적정 2, 안전 2<br>
+⑤ <strong>지역 범위</strong> — 서울·경기·충청·전라 의대
+</div>
+
+<table>
+<tr><th>순위</th><th>대학</th><th>전형</th><th>면접</th><th>최저</th><th>모집</th><th>전략</th></tr>
+<tr style="background:#fff3e0">
+<td>1</td>
+<td><span class="badge badge-red">성균관대</span></td>
+<td>학생부종합 탐구형</td>
+<td><strong>없음</strong></td>
+<td>없음</td>
+<td>394명 (계열통합)</td>
+<td><span class="badge badge-red">상향 도전</span><br>서류100% 노면접 노최저. 서울대1차 통과 학생부로 승부</td>
+</tr>
+<tr style="background:#fff3e0">
+<td>2</td>
+<td><span class="badge badge-red">한양대</span></td>
+<td>학생부종합 서류형</td>
+<td><strong>없음</strong></td>
+<td>없음</td>
+<td>~50명</td>
+<td><span class="badge badge-red">상향 도전</span><br>서류100% 노면접. 생명공학→의학 일관 서사가 강점</td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="badge badge-blue">성균관대</span></td>
+<td>학생부교과 (학교장추천)</td>
+<td>면접 있음</td>
+<td>있음(3합6)</td>
+<td>10명</td>
+<td><span class="badge badge-blue">적정</span><br>내신 1.3 직접 활용. 면접 준비 필요하나 교과 경쟁력으로 승부</td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="badge badge-blue">충북대</span></td>
+<td>학생부종합 (학생부종합Ⅰ)</td>
+<td><strong>없음</strong></td>
+<td>있음</td>
+<td>~30명</td>
+<td><span class="badge badge-blue">적정</span><br>지방국립대 의대. 서류100% 노면접. 수능최저 충족 시 합격 가능성 높음</td>
+</tr>
+<tr style="background:#e8f5e9">
+<td>5</td>
+<td><span class="badge badge-green">가천대/인하대</span></td>
+<td>학생부교과</td>
+<td>면접 유무 확인</td>
+<td>있음</td>
+<td>~15명</td>
+<td><span class="badge badge-green">안전</span><br>내신 1.3이면 교과 합격선 충분. 수능최저만 넘으면 합격 유력</td>
+</tr>
+<tr style="background:#e8f5e9">
+<td>6</td>
+<td><span class="badge badge-green">가톨릭대/전남대/전북대</span></td>
+<td>교과/학종 택1</td>
+<td>전형별 상이</td>
+<td>있음</td>
+<td>전형별 상이</td>
+<td><span class="badge badge-green">안전</span><br>최종 안전장치. 전라권 의대 포함. 의대이기만 하면 됨.</td>
+</tr>
+</table>
+
+<div class="highlight">
+<strong>📋 수시 6장 시나리오 정리:</strong><br>
+• <strong>시나리오 A (노면접 올인):</strong> 성균관대 탐구형 + 한양대 서류형 + 충북대 학종 + 가천대 교과 + 인하대 교과 + 전남대 학종<br>
+• <strong>시나리오 B (면접 1장 포함):</strong> 성균관대 탐구형 + 한양대 서류형 + 성균관대 교과(면접) + 충북대 학종 + 가천대 교과 + 가톨릭대 교과<br>
+• <strong>시나리오 C (논술 1장 포함):</strong> 성균관대 탐구형 + 한양대 서류형 + 충북대 학종 + 가천대 교과 + 인하대 교과 + 성균관대 논술
+</div>
+</div>
+
+<!-- ====== 7. 정시 백업 ====== -->
+<h2 id="jeongsi">7. 정시 백업 전략</h2>
+<div class="card">
+<div class="info">
+<strong>정시는 수시 6장을 모두 쓴 후 대비하는 "안전망".</strong> 수능 공부는 수시 최저 충족 + 정시 대비 겸용.
+</div>
+<table>
+<tr><th>대학</th><th>군</th><th>모집</th><th>수능 반영</th><th>비고</th></tr>
+<tr><td>성균관대 의예과</td><td>가군</td><td>50명</td><td>국20+수40+탐30+영10 (A형)<br>국30+수40+탐20+영10 (B형)</td><td>과탐 가산점 최대 5%</td></tr>
+<tr><td>가톨릭대 의예과</td><td>가군</td><td>~40명</td><td>국수영탐 반영</td><td>인근 안전 옵션</td></tr>
+<tr><td>충북대 의예과</td><td>나군</td><td>~20명</td><td>국수탐영 반영</td><td>지방국립 안전장치</td></tr>
+<tr><td>전남대/전북대</td><td>다군</td><td>~30명</td><td>국수탐영 반영</td><td>전라권 최후 안전망</td></tr>
+</table>
+</div>
+
+<!-- ====== 8. 학습계획 ====== -->
+<h2 id="study">8. 과목별 학습 계획</h2>
+
+<div class="card">
+<h3>📍 학습 환경 일정</h3>
+<div class="info">
+<strong>Phase 1 (3.23~5.31):</strong> 영암 자택 독학 + 인강 중심. 기본 개념 완성, 기출 1회독.<br>
+<strong>Phase 2 (6월~):</strong> 러셀(메가스터디 반수학원, 기숙) 입소. 학원 커리큘럼 + 자체 보강. 심화·실전 집중.
+</div>
+</div>
+
+<div class="card">
+<h3>국어 (목표: 1등급/백분위 96+)</h3>
+<div class="grid2">
+<div>
+<div class="phase"><span class="phase-label">Phase 1<br>3~5월</span><span>영암 독학기: 이원준 인강(비문학 독해), 박담 인강(문학 감상법). EBS 수능특강 병행. 매일 비문학 3지문 + 문학 2세트 연습.</span></div>
+<div class="phase"><span class="phase-label">Phase 2<br>6~8월</span><span>러셀 커리큘럼 합류. 기출 회독 시작 (2017~2026). 화작/언매 선택 확정 후 집중 훈련. 매일 국어 2시간.</span></div>
+</div>
+<div>
+<div class="phase"><span class="phase-label">Phase 3<br>9~10월</span><span>실전 모의고사 훈련. 시간관리(80분 배분). 약점 유형 집중 공략. EBS 수능완성 마무리.</span></div>
+<div class="phase"><span class="phase-label">Phase 4<br>11월</span><span>파이널 정리. 기출 오답 재확인. 실전 감각 유지. 컨디션 관리 우선.</span></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>수학 (목표: 1등급/만점 도전) — 최대 강점 과목</h3>
+<div class="grid2">
+<div>
+<div class="phase"><span class="phase-label">Phase 1<br>3~5월</span><span>영암 독학기: 현우진 인강(뉴런/킬러 대비). 수학1·수학2·미적분 개념 재정리. 매일 수학 4시간. 준킬러~킬러 반복.</span></div>
+<div class="phase"><span class="phase-label">Phase 2<br>6~8월</span><span>러셀 커리큘럼: 기출 3회독. 킬러 30번 특화 훈련. 4점짜리 오답노트 철저. 매일 수학 3~4시간.</span></div>
+</div>
+<div>
+<div class="phase"><span class="phase-label">Phase 3<br>9~10월</span><span>실전 모의고사 연습 (시간 단축 훈련). 미적분 고난도 집중. 타 과목 시간 확보를 위해 수학은 효율적 유지.</span></div>
+<div class="phase"><span class="phase-label">Phase 4<br>11월</span><span>실수 방지 훈련. 쉬운 문제 빠르게 → 킬러에 시간 배분. 만점 전략 유지.</span></div>
+</div>
+</div>
+<div class="success"><strong>수학 전략 핵심:</strong> 6학기 연속 1등급(96~99점) 보유. 수능에서도 만점~1등급 가능성 높음. 수학은 "유지"에 초점을 맞추되, 킬러 대비는 확실히.</div>
+</div>
+
+<div class="card">
+<h3>영어 (목표: 1등급 확정)</h3>
+<div class="phase"><span class="phase-label">전 기간</span><span>매일 영어 1시간. EBS 수능영어 연계 지문 읽기 + 기출 듣기. 내신 영어 6학기 연속 1등급이므로 기본기 탄탄. 수능 영어는 절대평가이므로 90점만 넘으면 됨. 다만 영어 점수가 수시 최저에 포함되므로 1등급 확정이 중요.</span></div>
+</div>
+
+<div class="card">
+<h3>과학탐구 (생명과학Ⅰ + 지구과학Ⅰ)</h3>
+<div class="grid2">
+<div>
+<h3>생명과학Ⅰ</h3>
+<div class="phase"><span class="phase-label">Phase 1<br>3~5월</span><span>영암: 한종철/박지향 인강. 유전 파트 최우선. 매일 탐구 2시간 (생명1+지구1 배분).</span></div>
+<div class="phase"><span class="phase-label">Phase 2<br>6~8월</span><span>러셀: 기출 2회독. 유전 문제풀이 집중. 실전 모의 연습.</span></div>
+</div>
+<div>
+<h3>지구과학Ⅰ</h3>
+<div class="phase"><span class="phase-label">Phase 1<br>3~5월</span><span>영암: 박선 인강. 천체/지질 개념 확립. 기출 1회독 시작.</span></div>
+<div class="phase"><span class="phase-label">Phase 2<br>6~8월</span><span>러셀: 약점 파트 보강. 기출 반복. 고난도 문제풀이 훈련.</span></div>
+</div>
+</div>
+<div class="highlight"><strong>탐구 전략:</strong> 생명과학Ⅱ 98점(A), 화학Ⅱ A 수준의 과학 실력 보유. 수능 탐구는 Ⅰ과목이므로 충분히 고득점 가능. 생명+지구 조합으로 표준점수 극대화.</div>
+</div>
+
+<!-- ====== 9. 시기별 계획 ====== -->
+<h2 id="phase">9. 시기별 타임라인</h2>
+
+<div class="card">
+<div class="timeline">
+<div class="timeline-item" style="border-left:3px solid #ff9800">
+<strong>📌 Phase 1: 영암 독학기 (3.23 ~ 5.31) — 70일</strong><br>
+<strong>장소:</strong> 영암 자택<br>
+<strong>방식:</strong> 인강 + 독학 (메가스터디/대성마이맥 인강)<br>
+<strong>목표:</strong> 전 과목 개념 1회독 완성, 기출 1회독<br>
+<strong>일과:</strong> 매일 12시간 학습 (6:00 기상 → 23:00 취침)<br>
+<strong>핵심:</strong> 수학 4h + 국어 2h + 영어 1h + 탐구 3h + 기타 2h<br>
+<strong>주의:</strong> 독학이므로 자기 관리가 핵심. 데일리 체크리스트 앱으로 매일 기록. 기기 사용 추적으로 스마트폰 유혹 차단.
+</div>
+
+<div class="timeline-item" style="border-left:3px solid #43a047">
+<strong>📌 Phase 2: 러셀 기숙학원기 (6.1 ~ 8.31) — 92일</strong><br>
+<strong>장소:</strong> 러셀(메가스터디 반수학원, 기숙)<br>
+<strong>방식:</strong> 학원 커리큘럼 + 자체 보강<br>
+<strong>목표:</strong> 기출 2~3회독, 6월/9월 모의고사 대비, 약점 보강<br>
+<strong>핵심 이벤트:</strong><br>
+- 6월 모의고사: 현재 수준 점검, 수능최저 충족 가능성 확인<br>
+- 여름방학: 취약 파트 집중 보강 기간<br>
+- 수시 지원 준비: 학생부·자기소개서 최종 점검 (7~8월)
+</div>
+
+<div class="timeline-item" style="border-left:3px solid #1976d2">
+<strong>📌 Phase 3: 실전 훈련기 (9.1 ~ 10.31) — 61일</strong><br>
+<strong>장소:</strong> 러셀 기숙학원<br>
+<strong>목표:</strong> 실전 모의고사 감각, 시간 배분 최적화<br>
+<strong>핵심 이벤트:</strong><br>
+- 9월 모의고사: 수능 최종 예측 자료. 수시 지원 라인업 확정<br>
+- 수시 원서 접수 (9월 중순)<br>
+- 논술 대비 (해당 시): 주 2회 논술 모의<br>
+- 면접 대비 (해당 시): 학원/스터디 면접 연습
+</div>
+
+<div class="timeline-item" style="border-left:3px solid #e53935">
+<strong>📌 Phase 4: 수능 파이널 (11.1 ~ 11.19) — 19일</strong><br>
+<strong>목표:</strong> 컨디션 최적화, 실전 감각 유지, 실수 방지<br>
+<strong>핵심:</strong><br>
+- 매일 실전 모의고사 1세트<br>
+- 오답노트 최종 점검<br>
+- 수면·식사 패턴 수능일 기준으로 조정<br>
+- 11.19 수능 당일: 최선을 다하되, 수시가 메인이므로 과도한 압박 금물
+</div>
+</div>
+</div>
+
+<!-- ====== 10. 주간시간표 ====== -->
+<h2 id="weekly">10. 주간 시간표</h2>
+
+<div class="card">
+<h3>Phase 1 주간시간표 (영암 독학기: 3~5월)</h3>
+<table class="weekly-schedule">
+<tr><th>시간</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr>
+<tr><td>6:00-6:30</td><td colspan="7">기상, 세면, 가벼운 운동</td></tr>
+<tr><td>6:30-7:00</td><td colspan="7">아침식사</td></tr>
+<tr><td>7:00-9:00</td><td>수학 인강</td><td>수학 인강</td><td>수학 인강</td><td>수학 인강</td><td>수학 인강</td><td>수학 기출</td><td>주간 복습</td></tr>
+<tr><td>9:00-11:00</td><td>수학 문풀</td><td>수학 문풀</td><td>수학 문풀</td><td>수학 문풀</td><td>수학 문풀</td><td>수학 기출</td><td>모의고사</td></tr>
+<tr><td>11:00-12:00</td><td>국어 인강</td><td>국어 문풀</td><td>국어 인강</td><td>국어 문풀</td><td>국어 인강</td><td>국어 기출</td><td>모의 분석</td></tr>
+<tr><td>12:00-13:00</td><td colspan="7">점심식사 + 휴식</td></tr>
+<tr><td>13:00-14:00</td><td>영어</td><td>영어</td><td>영어</td><td>영어</td><td>영어</td><td>영어</td><td>영어</td></tr>
+<tr><td>14:00-16:00</td><td>생명I 인강</td><td>지구I 인강</td><td>생명I 문풀</td><td>지구I 문풀</td><td>생명I 인강</td><td>탐구 기출</td><td>탐구 정리</td></tr>
+<tr><td>16:00-16:30</td><td colspan="7">간식 + 휴식</td></tr>
+<tr><td>16:30-18:30</td><td>국어 추가</td><td>탐구 추가</td><td>수학 오답</td><td>국어 추가</td><td>탐구 추가</td><td>약점 보강</td><td>자유학습</td></tr>
+<tr><td>18:30-19:30</td><td colspan="7">저녁식사 + 산책</td></tr>
+<tr><td>19:30-21:30</td><td>수학 심화</td><td>국어 심화</td><td>탐구 심화</td><td>수학 심화</td><td>국어 심화</td><td>정리</td><td>다음주 계획</td></tr>
+<tr><td>21:30-23:00</td><td>당일 복습</td><td>당일 복습</td><td>당일 복습</td><td>당일 복습</td><td>당일 복습</td><td>정리</td><td>휴식</td></tr>
+<tr><td>23:00</td><td colspan="7">취침</td></tr>
+</table>
+<div class="info"><strong>영암 독학기 핵심:</strong> 하루 12시간 공부. 수학 4h, 국어 2~3h, 영어 1h, 탐구 2~3h, 복습 2h. 일요일 오후는 체력 회복과 다음 주 계획 수립.</div>
+</div>
+
+<!-- ====== 11. 건강/멘탈 관리 ====== -->
+<h2 id="health">11. 건강 및 멘탈 관리</h2>
+<div class="card">
+<div class="grid2">
+<div>
+<h3>신체 건강</h3>
+<p>• 매일 6:00 기상, 23:00 취침 (7시간 수면)</p>
+<p>• 기상 후 스트레칭/가벼운 운동 30분</p>
+<p>• 저녁 식후 30분 산책 (영암 자연환경 활용)</p>
+<p>• 주 1회 30분 이상 유산소 운동</p>
+<p>• 하루 물 2L 이상 섭취</p>
+<p>• 카페인 오후 3시 이후 금지</p>
+</div>
+<div>
+<h3>멘탈 관리</h3>
+<p>• "수시가 메인이다" — 수능에 모든 것을 걸지 않는다는 안도감</p>
+<p>• 서울대 1차 합격했던 학생부 → "나는 이미 증명된 학생"</p>
+<p>• 주 1회 부모님/멘토와 통화로 심리적 지지</p>
+<p>• 모의고사 성적에 일희일비 금지 → 과정에 집중</p>
+<p>• 6월 러셀 입소 → 동료와 함께하는 학습 환경으로 전환</p>
+<p>• 데일리체크 앱으로 매일 성취감 기록</p>
+</div>
+</div>
+</div>
+
+<div class="card" style="text-align:center;padding:30px">
+<h3>🏁 최종 목표</h3>
+<p style="font-size:22px;font-weight:700;color:#1a237e;margin:15px 0">2027학년도 성균관대학교 의예과 합격</p>
+<p style="color:#666">수시 6장 최대 활용 + 정시 안전망 = 반드시 합격하는 전략</p>
+<p style="margin-top:15px"><a href="index.html" class="home-btn">🏠 메인으로 돌아가기</a></p>
+</div>
+
+</div>
+</body>
+</html>

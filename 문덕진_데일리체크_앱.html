@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문덕진 데일리 체크리스트</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#3f51b5;--accent:#ff9800;--success:#43a047;--danger:#e53935;--bg:#f5f7fa}
+body{font-family:'Noto Sans KR',Arial,sans-serif;background:var(--bg);color:#222}
+.app{max-width:800px;margin:0 auto;padding:10px}
+header{background:linear-gradient(135deg,#1a237e,#3f51b5);color:#fff;padding:20px;border-radius:12px;margin-bottom:15px;text-align:center}
+header h1{font-size:22px;margin-bottom:5px}
+.dday{font-size:36px;font-weight:800;color:#ffeb3b}
+.dday-sub{font-size:13px;opacity:0.8;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:8px 16px;border:none;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600;background:#e0e0e0;color:#555;transition:all 0.2s}
+.tab.active{background:var(--primary);color:#fff}
+.section{background:#fff;border-radius:12px;padding:18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.section h2{font-size:16px;color:var(--primary);margin-bottom:12px}
+.check-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;margin:4px 0;cursor:pointer}
+.check-item:hover{background:#f5f5f5}
+.check-item input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.check-item.done label{text-decoration:line-through;color:#999}
+.time-tag{font-size:11px;color:#fff;padding:2px 8px;border-radius:10px;background:#78909c;white-space:nowrap}
+.subject-tag{font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;white-space:nowrap}
+.s-kor{background:#2196f3}.s-math{background:#e53935}.s-eng{background:#ff9800}.s-bio{background:#4caf50}.s-earth{background:#9c27b0}.s-lang{background:#795548}.s-life{background:#607d8b}.s-device{background:#00897b}
+.progress-bar{height:10px;background:#e0e0e0;border-radius:5px;margin:10px 0;overflow:hidden}
+.progress-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--primary),#7c4dff);transition:width 0.5s}
+.progress-text{font-size:13px;color:#666;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stat-card{background:#f5f5f5;border-radius:8px;padding:12px;text-align:center}
+.stat-num{font-size:24px;font-weight:800;color:var(--primary)}
+.stat-label{font-size:11px;color:#888}
+.verify-section{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-radius:12px;padding:18px;margin-bottom:12px}
+.verify-section h2{color:#e65100}
+.verify-btn{padding:12px 24px;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin:5px}
+.verify-btn.approve{background:var(--success);color:#fff}
+.verify-btn.reject{background:var(--danger);color:#fff}
+.date-nav{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:15px}
+.date-nav button{padding:6px 12px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer}
+.date-nav span{font-size:16px;font-weight:700;color:var(--primary)}
+textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px;resize:vertical;min-height:60px;font-family:inherit}
+.note-save{padding:8px 16px;border:none;border-radius:6px;background:var(--primary);color:#fff;cursor:pointer;font-size:13px;margin-top:8px}
+.weekly-summary{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+.day-cell{text-align:center;padding:8px 4px;border-radius:6px;font-size:12px}
+.day-cell.complete{background:#c8e6c9;color:#2e7d32}
+.day-cell.partial{background:#fff9c4;color:#f57f17}
+.day-cell.empty{background:#f5f5f5;color:#999}
+.day-cell.today{border:2px solid var(--primary);font-weight:700}
+.hidden{display:none}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:25px;max-width:400px;width:90%;text-align:center}
+.pin-input{display:flex;gap:10px;justify-content:center;margin:15px 0}
+.pin-input input{width:50px;height:50px;text-align:center;font-size:24px;border:2px solid #ddd;border-radius:8px;font-weight:700}
+.device-entry{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:13px}
+.device-warn{background:#ffcdd2;color:#c62828;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
+.device-ok{background:#e8f5e9;color:#2e7d32;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700}
+.add-form{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#fafafa;border-top:1px solid #e0e0e0}
+.add-form select,.add-form input{padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px}
+.add-form input[type=text]{flex:1;min-width:100px}
+.add-form button{padding:6px 14px;background:var(--primary);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:12px}
+.blocked-tag{display:inline-block;background:#ffcdd2;color:#c62828;padding:2px 8px;border-radius:10px;font-size:11px;margin:2px}
+.allowed-tag{display:inline-block;background:#c8e6c9;color:#2e7d32;padding:2px 8px;border-radius:10px;font-size:11px;margin:2px}
+.setup-guide{background:#e3f2fd;border-radius:8px;padding:15px;margin:10px 0;font-size:13px;line-height:1.8}
+.setup-guide h4{color:#1565c0;margin-bottom:8px}
+.device-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.device-sum div{background:#f5f5f5;border-radius:8px;padding:12px;text-align:center}
+.verify-log{margin-top:10px;font-size:12px;color:#666;max-height:200px;overflow-y:auto}
+.verify-log div{padding:4px 0;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h1>문덕진 의대 입시 데일리 체크리스트</h1>
+<div class="dday" id="dday"></div>
+<div class="dday-sub">2026.11.19 수능까지</div>
+</header>
+<div class="date-nav">
+<button onclick="changeDate(-1)">&lt;</button>
+<span id="currentDate"></span>
+<button onclick="changeDate(1)">&gt;</button>
+</div>
+<div class="tabs">
+<div class="tab active" onclick="switchTab('daily')">오늘 할 일</div>
+<div class="tab" onclick="switchTab('device')">기기 사용기록</div>
+<div class="tab" onclick="switchTab('weekly')">주간 현황</div>
+<div class="tab" onclick="switchTab('verify')">학부모 검증</div>
+<div class="tab" onclick="switchTab('stats')">통계</div>
+</div>
+<div id="tab-daily"><div id="progressArea"></div><div id="checklistArea"></div>
+<div class="section"><h2>오늘의 메모</h2><textarea id="dailyNote" placeholder="오늘 느낀 점, 내일 보완할 것..."></textarea><button class="note-save" onclick="saveNote()">저장</button></div></div>
+
+<div id="tab-device" class="hidden">
+<div class="section"><h2>오늘 기기 사용 현황</h2><div class="device-sum" id="deviceSum"></div></div>
+<div class="section"><h2>차단/허용 사이트</h2>
+<p style="font-size:12px;margin-bottom:4px"><strong>차단:</strong></p><div id="blockedTags"></div>
+<p style="font-size:12px;margin:8px 0 4px"><strong>허용(학습용):</strong></p><div id="allowedTags"></div></div>
+<div class="section"><h2>사용 기록</h2>
+<div id="deviceLog" style="max-height:300px;overflow-y:auto"></div>
+<div class="add-form">
+<select id="devType"><option value="phone">폰</option><option value="tablet">태블릿</option><option value="pc">PC</option></select>
+<input type="text" id="devSite" placeholder="사이트/앱명">
+<input type="number" id="devMin" placeholder="분" style="width:60px">
+<button onclick="addDev()">추가</button>
+</div></div>
+<div class="section"><h2>자동 추적 설정 가이드</h2>
+<div class="setup-guide"><h4>Android</h4><p>1. Digital Wellbeing (설정>디지털웰빙) 앱별 사용시간</p><p>2. ActionDash 앱 - 상세 통계+CSV 내보내기</p><p>3. 스크린타임 제한 설정 (30분/일)</p></div>
+<div class="setup-guide"><h4>iOS</h4><p>1. 스크린타임 (설정>스크린타임)</p><p>2. 앱 제한: SNS/게임 카테고리 차단</p><p>3. 다운타임: 23:00~06:30 자동 잠금</p></div>
+<div class="setup-guide"><h4>PC</h4><p>1. RescueTime (rescuetime.com) 자동 추적</p><p>2. Cold Turkey Blocker 차단+기록</p><p>3. Windows 포커스 세션</p></div>
+<div class="setup-guide" style="background:#fff3e0"><h4>연동 방법</h4><p>매일 22시, 각 기기 스크린타임 확인 후 '기록 추가'에 입력.</p><p>학부모가 '학부모 검증' 탭에서 기기 사용기록과 함께 승인/반려.</p><p><strong>목표: 비학습 기기 사용 30분 이내/일</strong></p></div>
+</div></div>
+
+<div id="tab-weekly" class="hidden">
+<div class="section"><h2>이번 주 달성</h2><div class="weekly-summary" id="weeklySummary"></div><div id="weeklyStats"></div></div>
+<div class="section"><h2>주간 기기 사용</h2><div id="weeklyDev"></div></div></div>
+
+<div id="tab-verify" class="hidden">
+<div class="verify-section"><h2>학부모/후원인 검증</h2>
+<p style="font-size:13px;margin-bottom:8px">체크리스트+기기사용 확인 후 승인/반려</p>
+<div id="verifyDevInfo"></div>
+<div style="margin-top:10px"><button class="verify-btn approve" onclick="openModal('approve')">승인</button><button class="verify-btn reject" onclick="openModal('reject')">반려</button></div>
+<div id="verifyStatus" style="margin-top:10px;font-weight:700"></div></div>
+<div class="section"><h2>검증 기록</h2><div class="verify-log" id="verifyLog"></div></div></div>
+
+<div id="tab-stats" class="hidden">
+<div class="section"><h2>누적 통계</h2><div class="stats" id="totalStats"></div></div>
+<div class="section"><h2>과목별 달성률</h2><div id="subjectStats"></div></div>
+<div class="section"><h2>누적 기기 사용</h2><div id="totalDev"></div></div></div>
+</div>
+
+<div class="modal-overlay" id="vModal">
+<div class="modal"><h3 id="mTitle">확인</h3><p style="font-size:13px;color:#666">PIN 입력 (기본:1234)</p>
+<div class="pin-input"><input type="password" maxlength="1" id="p1" oninput="pn(1)"><input type="password" maxlength="1" id="p2" oninput="pn(2)"><input type="password" maxlength="1" id="p3" oninput="pn(3)"><input type="password" maxlength="1" id="p4" oninput="ps()"></div>
+<p id="pErr" style="color:red;font-size:12px"></p>
+<button onclick="closeModal()" style="padding:8px 20px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;margin-top:8px">취소</button></div></div>
+
+<script>
+const SD=new Date(2026,10,19),PIN='1234';
+let cd=new Date(),va='';
+const BLOCKED=['YouTube','유튜브','Instagram','인스타','TikTok','틱톡','Twitter','X(트위터)','Facebook','페북','카카오톡','Discord','디스코드','게임','롤','배그','오르비','수만휘','네이버카페','넷플릭스','웹툰'];
+const ALLOWED=['메가스터디','대성마이맥','EBSi','수능특강','인강','강민철','김범준','조정식','백호','오지훈','정담온','네이버사전'];
+function dow(d){return['일','월','화','수','목','금','토'][d.getDay()]}
+function dk(d){return d.toISOString().split('T')[0]}
+function dday(){return Math.ceil((SD-new Date())/(864e5))}
+function gd(k){try{return JSON.parse(localStorage.getItem(k)||'{}')}catch{return{}}}
+function sd(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function ga(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return[]}}
+function sa(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function isBlocked(s){return BLOCKED.some(b=>s.toLowerCase().includes(b.toLowerCase()))}
+function isAllowed(s){return ALLOWED.some(a=>s.toLowerCase().includes(a.toLowerCase()))}
+
+function getCL(d){
+  const w=d.getDay();
+  const base=[{id:'wake',label:'6:30 기상',time:'06:30',subject:'life'},{id:'ex',label:'아침 운동 30분',time:'06:30',subject:'life'},{id:'plan',label:'하루 계획 점검',time:'07:00',subject:'life'}];
+  const dev={id:'devchk',label:'기기 사용기록 입력 (스크린타임 확인)',time:'22:00',subject:'device'};
+  const sleep={id:'sleep',label:'23시 취침',time:'23:00',subject:'life'};
+  if(w===0)return[...base,{id:'sk',label:'국어: 인강민철',time:'09:00',subject:'kor'},{id:'se',label:'지구과학: 오지훈 1파트',time:'14:00',subject:'earth'},{id:'sr',label:'주간 오답복습',time:'16:00',subject:'life'},dev,sleep];
+  const wd=[{id:'k1',label:'국어: 강기분 '+(w%2?'문학':'독서'),time:'07:30',subject:'kor'},{id:'k2',label:'국어: 인강민철',time:'09:00',subject:'kor'},{id:'m1',label:'수학: 스타팅블록 1강',time:'09:40',subject:'math'},{id:'m2',label:'수학: 복습+문제풀이',time:'14:40',subject:'math'},{id:'e1',label:'영어: 월간 조정식',time:'13:00',subject:'eng'},{id:'e2',label:'영어: 단어 50개',time:'21:00',subject:'eng'}];
+  const sci=w%2?[{id:'b1',label:'생명: 상크스 스킬',time:'17:00',subject:'bio'},{id:'b2',label:'생명: 개념모의',time:'19:30',subject:'bio'}]:[{id:'ea1',label:'지구과학: 오지훈 1파트',time:'17:00',subject:'earth'},{id:'l1',label:'언매: 답All담/기출',time:'19:30',subject:'lang'}];
+  if(w===6)return[...base,...wd.slice(0,4),{id:'es',label:'영어: 기출정식',time:'13:00',subject:'eng'},{id:'mm',label:'수학: 주간 모의',time:'14:40',subject:'math'},{id:'eas',label:'지구과학 1파트',time:'17:00',subject:'earth'},{id:'wr',label:'주간 총정리',time:'19:30',subject:'life'},dev,sleep];
+  return[...base,...wd,...sci,{id:'rv',label:'오답정리+계획',time:'21:00',subject:'life'},dev,sleep];
+}
+
+function render(){
+  document.getElementById('dday').textContent='D-'+dday();
+  document.getElementById('currentDate').textContent=`${cd.getFullYear()}.${cd.getMonth()+1}.${cd.getDate()} (${dow(cd)})`;
+  const k=dk(cd),ch=gd('c_'+k),items=getCL(cd),done=items.filter(i=>ch[i.id]).length,tot=items.length,pct=tot?Math.round(done/tot*100):0;
+  const sc={kor:'s-kor',math:'s-math',eng:'s-eng',bio:'s-bio',earth:'s-earth',lang:'s-lang',life:'s-life',device:'s-device'};
+  const sn={kor:'국어',math:'수학',eng:'영어',bio:'생명',earth:'지구',lang:'언매',life:'생활',device:'기기'};
+  document.getElementById('progressArea').innerHTML=`<div class="section"><h2>진행률: ${done}/${tot}</h2><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-text">${pct}%</div></div>`;
+  const g={};items.forEach(i=>{const n=sn[i.subject];if(!g[n])g[n]=[];g[n].push(i)});
+  let h='';for(const[n,its]of Object.entries(g)){h+=`<div class="section"><h2>${n}</h2>`;its.forEach(i=>{const ck=ch[i.id]?'checked':'';h+=`<div class="check-item ${ch[i.id]?'done':''}" onclick="toggle('${k}','${i.id}')"><input type="checkbox" ${ck} onclick="event.stopPropagation();toggle('${k}','${i.id}')"><span class="time-tag">${i.time}</span><span class="subject-tag ${sc[i.subject]}">${sn[i.subject]}</span><label>${i.label}</label></div>`});h+='</div>'}
+  document.getElementById('checklistArea').innerHTML=h;
+  document.getElementById('dailyNote').value=(gd('notes')[k]||'');
+}
+function toggle(k,id){const c=gd('c_'+k);c[id]=!c[id];sd('c_'+k,c);render()}
+function saveNote(){const n=gd('notes');n[dk(cd)]=document.getElementById('dailyNote').value;sd('notes',n);alert('저장!')}
+function changeDate(o){cd=new Date(cd.getTime()+o*864e5);render()}
+
+function switchTab(t){
+  const ts=['daily','device','weekly','verify','stats'];
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',ts[i]===t));
+  ts.forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
+  if(t==='device')renderDev();if(t==='weekly')renderWeek();if(t==='verify')renderVerify();if(t==='stats')renderStat();
+}
+
+function addDev(){
+  const k=dk(cd),type=document.getElementById('devType').value,site=document.getElementById('devSite').value.trim(),min=parseInt(document.getElementById('devMin').value)||0;
+  if(!site){alert('사이트명 입력');return}
+  const e=ga('d_'+k);e.push({type,site,min,time:new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}),blocked:isBlocked(site),allowed:isAllowed(site)});
+  sa('d_'+k,e);document.getElementById('devSite').value='';document.getElementById('devMin').value='';renderDev();
+}
+
+function renderDev(){
+  const k=dk(cd),e=ga('d_'+k),tn={phone:'폰',tablet:'태블릿',pc:'PC'},ti={phone:'📱',tablet:'📟',pc:'💻'};
+  const bt={phone:0,tablet:0,pc:0};let bm=0,tm=0;
+  e.forEach(x=>{bt[x.type]+=x.min;tm+=x.min;if(x.blocked)bm+=x.min});
+  document.getElementById('deviceSum').innerHTML=Object.entries(tn).map(([k,v])=>`<div><div style="font-size:20px">${ti[k]}</div><div style="font-size:20px;font-weight:800">${bt[k]}분</div><div style="font-size:11px;color:#888">${v}</div></div>`).join('')+
+    `<div style="grid-column:1/-1;${tm>30?'background:#ffcdd2':'background:#c8e6c9'};border-radius:8px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:800;color:${tm>30?'#c62828':'#2e7d32'}">${tm}분/30분</div><div style="font-size:11px">비학습: ${bm}분 | ${tm>30?'초과!':'양호'}</div></div>`;
+  document.getElementById('blockedTags').innerHTML=BLOCKED.map(s=>`<span class="blocked-tag">${s}</span>`).join('');
+  document.getElementById('allowedTags').innerHTML=ALLOWED.map(s=>`<span class="allowed-tag">${s}</span>`).join('');
+  document.getElementById('deviceLog').innerHTML=e.length?e.map(x=>`<div class="device-entry">${ti[x.type]} <span style="color:#999;font-size:11px">${x.time}</span> <strong style="flex:1">${x.site}</strong> <span style="color:#ff5722;font-weight:600">${x.min}분</span> ${x.blocked?'<span class="device-warn">차단대상</span>':x.allowed?'<span class="device-ok">학습용</span>':''}</div>`).join(''):'<div style="padding:20px;text-align:center;color:#999">기록 없음</div>';
+}
+
+function renderWeek(){
+  const t=new Date(),s=new Date(t);s.setDate(t.getDate()-t.getDay());
+  let h='',wd=0,wt=0,wdm=0;
+  for(let i=0;i<7;i++){const d=new Date(s.getTime()+i*864e5),k2=dk(d),ch=gd('c_'+k2),it=getCL(d),dn=it.filter(x=>ch[x.id]).length,tl=it.length,p=tl?Math.round(dn/tl*100):0;
+    wd+=dn;wt+=tl;const de=ga('d_'+k2);de.forEach(x=>wdm+=x.min);
+    h+=`<div class="day-cell ${p>=80?'complete':p>0?'partial':'empty'} ${dk(d)===dk(t)?'today':''}"><div>${dow(d)}</div><div style="font-size:16px;font-weight:700">${d.getDate()}</div><div>${p}%</div></div>`}
+  document.getElementById('weeklySummary').innerHTML=h;
+  document.getElementById('weeklyStats').innerHTML=`<div class="stats"><div class="stat-card"><div class="stat-num">${wd}</div><div class="stat-label">완료</div></div><div class="stat-card"><div class="stat-num">${wt}</div><div class="stat-label">전체</div></div><div class="stat-card"><div class="stat-num">${wt?Math.round(wd/wt*100):0}%</div><div class="stat-label">달성률</div></div><div class="stat-card"><div class="stat-num">D-${dday()}</div><div class="stat-label">수능</div></div></div>`;
+  document.getElementById('weeklyDev').innerHTML=`<div class="stats"><div class="stat-card"><div class="stat-num">${wdm}분</div><div class="stat-label">주간 총사용</div></div><div class="stat-card"><div class="stat-num">${Math.round(wdm/7)}분</div><div class="stat-label">일평균</div></div><div class="stat-card"><div class="stat-num" style="color:${Math.round(wdm/7)>30?'#c62828':'#2e7d32'}">${Math.round(wdm/7)<=30?'양호':'초과'}</div><div class="stat-label">상태</div></div></div>`;
+}
+
+function openModal(a){va=a;document.getElementById('mTitle').textContent=a==='approve'?'승인':'반려';document.getElementById('vModal').classList.add('show');document.getElementById('p1').focus();document.getElementById('pErr').textContent='';for(let i=1;i<=4;i++)document.getElementById('p'+i).value=''}
+function closeModal(){document.getElementById('vModal').classList.remove('show')}
+function pn(n){if(n<4)document.getElementById('p'+(n+1)).focus()}
+function ps(){
+  const p=[1,2,3,4].map(i=>document.getElementById('p'+i).value).join('');
+  if(p===PIN){const k=dk(cd),l=gd('vlog'),de=ga('d_'+k),tm=de.reduce((s,x)=>s+x.min,0);if(!l[k])l[k]=[];l[k].push({action:va,time:new Date().toLocaleString('ko-KR'),status:va==='approve'?'승인':'반려',dm:tm});sd('vlog',l);closeModal();renderVerify();alert(va==='approve'?'승인됨':'반려됨')}
+  else{document.getElementById('pErr').textContent='PIN 오류';for(let i=1;i<=4;i++)document.getElementById('p'+i).value='';document.getElementById('p1').focus()}
+}
+
+function renderVerify(){
+  const k=dk(cd),de=ga('d_'+k),tm=de.reduce((s,x)=>s+x.min,0),bm=de.filter(x=>x.blocked).reduce((s,x)=>s+x.min,0);
+  document.getElementById('verifyDevInfo').innerHTML=`<div style="background:#fff;border-radius:8px;padding:10px;font-size:13px"><strong>기기:</strong> ${tm}분 (차단:${bm}분) ${tm>30?'<span style="color:red;font-weight:700">초과!</span>':'<span style="color:green">양호</span>'}</div>`;
+  const l=gd('vlog'),tl=l[k]||[];
+  document.getElementById('verifyStatus').innerHTML=tl.length?`<span style="color:${tl[tl.length-1].action==='approve'?'green':'red'}">${tl[tl.length-1].status} (${tl[tl.length-1].time})</span>`:'<span style="color:#999">미검증</span>';
+  let lh='';Object.keys(l).sort().reverse().forEach(d=>{l[d].forEach(e=>{lh+=`<div><strong>${d}</strong> ${e.time} <span style="color:${e.action==='approve'?'green':'red'}">${e.status}</span> 기기:${e.dm||0}분</div>`})});
+  document.getElementById('verifyLog').innerHTML=lh||'기록 없음';
+}
+
+function renderStat(){
+  const s=new Date(2026,2,23),t=new Date();let td=0,ti=0,ds=0,tdm=0,tbm=0;const sd2={},st={};
+  for(let d=new Date(s);d<=t;d.setDate(d.getDate()+1)){const k2=dk(d),ch=gd('c_'+k2),it=getCL(new Date(d)),dn=it.filter(i=>ch[i.id]).length;td+=dn;ti+=it.length;if(dn>0)ds++;
+    it.forEach(i=>{st[i.subject]=(st[i.subject]||0)+1;if(ch[i.id])sd2[i.subject]=(sd2[i.subject]||0)+1});
+    ga('d_'+k2).forEach(e=>{tdm+=e.min;if(e.blocked)tbm+=e.min})}
+  document.getElementById('totalStats').innerHTML=`<div class="stat-card"><div class="stat-num">${ds}</div><div class="stat-label">학습일</div></div><div class="stat-card"><div class="stat-num">${td}</div><div class="stat-label">완료</div></div><div class="stat-card"><div class="stat-num">${ti?Math.round(td/ti*100):0}%</div><div class="stat-label">달성률</div></div><div class="stat-card"><div class="stat-num">D-${dday()}</div><div class="stat-label">수능</div></div>`;
+  const nm={kor:'국어',math:'수학',eng:'영어',bio:'생명',earth:'지구',lang:'언매',life:'생활',device:'기기'},cl={kor:'#2196f3',math:'#e53935',eng:'#ff9800',bio:'#4caf50',earth:'#9c27b0',lang:'#795548',life:'#607d8b',device:'#00897b'};
+  let sh='';for(const[k,n]of Object.entries(nm)){const t2=st[k]||0,d2=sd2[k]||0,p=t2?Math.round(d2/t2*100):0;sh+=`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:${cl[k]};font-weight:600">${n}</span><span>${p}% (${d2}/${t2})</span></div><div class="progress-bar"><div class="progress-fill" style="width:${p}%;background:${cl[k]}"></div></div></div>`}
+  document.getElementById('subjectStats').innerHTML=sh;
+  document.getElementById('totalDev').innerHTML=`<div class="stats"><div class="stat-card"><div class="stat-num">${tdm}분</div><div class="stat-label">총사용</div></div><div class="stat-card"><div class="stat-num">${tbm}분</div><div class="stat-label">차단사이트</div></div><div class="stat-card"><div class="stat-num">${ds?Math.round(tdm/ds):0}분</div><div class="stat-label">일평균</div></div><div class="stat-card"><div class="stat-num" style="color:${(ds?Math.round(tdm/ds):0)>30?'#c62828':'#2e7d32'}">${(ds?Math.round(tdm/ds):0)<=30?'양호':'초과'}</div><div class="stat-label">상태</div></div></div>`;
+}
+render();
+</script>
+</body>
+</html>
